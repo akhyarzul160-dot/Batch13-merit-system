@@ -3,170 +3,845 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Batch 13 Merit System</title>
+<title>Batch 13 | Merit Management System</title>
 
 <style>
 :root {
-  --navy: #101D38;
-  --gold: #D5AE59;
-  --grey: #F4F5F8;
+  --navy: #14243F;
+  --navy-light: #203653;
+  --gold: #D6B45D;
+  --teal: #48A6A0;
+  --coral: #E99A78;
+  --ivory: #F5F2EA;
+  --bg: #F3F5F8;
   --white: #FFFFFF;
+  --text: #25334A;
+  --muted: #7C8798;
+  --border: #E6E9EF;
+  --green: #25845D;
+  --red: #D65353;
+  --shadow: 0 5px 20px rgba(20,36,63,.055);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  font-family: Inter, Arial, sans-serif;
 }
 
 body {
-  background: var(--grey);
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #101D38, #263D5B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.login-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 21px;
+}
+
+.login-card h2 {
+  color: var(--navy);
+  font-size: 25px;
+}
+
+.login-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.login-card h3 {
+  margin: 28px 0 15px;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.login-card input:focus,
+.field select:focus {
+  border-color: var(--teal);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: var(--gold);
+  color: var(--navy);
+  border: 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+#loginError {
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* APP LAYOUT */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--navy);
+  color: white;
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  padding: 5px 12px 25px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.brand h1 {
+  color: var(--gold);
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+
+.brand p {
+  font-size: 10px;
+  color: #C6D0DF;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.nav-label {
+  color: #8E9BB0;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  padding: 25px 12px 10px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #C8D2E0;
+  padding: 13px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13px;
+  margin-bottom: 5px;
+  transition: .2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--navy-light);
+  color: var(--gold);
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 18px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(214,180,93,.4);
+  border-radius: 10px;
+  background: rgba(214,180,93,.12);
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.logout-btn:hover {
+  background: var(--gold);
   color: var(--navy);
 }
 
-header {
-  background: var(--navy);
-  color: white;
-  padding: 25px 7%;
-  border-bottom: 4px solid var(--gold);
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 76px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.topbar-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.topbar-tag {
+  background: var(--ivory);
+  color: #987B38;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 32px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h2 {
+  color: var(--navy);
+  font-size: 25px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.section-heading {
+  color: var(--navy);
+  font-size: 16px;
+  margin: 28px 0 14px;
+}
+
+/* CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 21px;
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-header h1 {
-  color: var(--gold);
-  font-size: 25px;
-  letter-spacing: 1px;
-}
-
-header p {
-  margin-top: 5px;
-  font-size: 13px;
-  color: #d9deea;
-}
-
-.logout-btn {
-  background: #dc2626;
-  color: white;
-  border: 0;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 30px 20px;
-}
-
-.welcome {
-  margin-bottom: 25px;
-}
-
-.welcome h2 {
-  font-size: 25px;
-}
-
-.welcome p {
-  color: #68738a;
-  margin-top: 7px;
-}
-
-.section-title {
-  margin: 25px 0 15px;
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
   font-size: 18px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
+.icon-gold { background: #F8F1DE; color: #A78332; }
+.icon-teal { background: #E5F4F2; color: #368D87; }
+.icon-coral { background: #FCECE5; color: #D47E5C; }
+.icon-navy { background: #E9EDF4; color: var(--navy); }
 
-.card {
-  background: var(--white);
-  padding: 20px;
-  border-radius: 13px;
-  border: 1px solid #e7e9ef;
+.stat-number {
+  font-size: 29px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 18px;
 }
 
 .stat-label {
-  color: #68738a;
-  font-size: 13px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
 }
 
-.stat-number {
-  font-size: 27px;
-  font-weight: bold;
-  margin-top: 10px;
-}
+/* CLASS CARDS */
 
-.gold {
-  color: #b58b36;
-}
-
-.classes {
+.classes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 13px;
 }
 
 .class-card {
-  border-left: 4px solid var(--gold);
+  border-top: 3px solid var(--gold);
 }
+
+.class-card:nth-child(2) { border-top-color: var(--teal); }
+.class-card:nth-child(3) { border-top-color: var(--coral); }
+.class-card:nth-child(4) { border-top-color: #8298C1; }
+.class-card:nth-child(5) { border-top-color: #A18AC7; }
 
 .class-card h3 {
-  font-size: 15px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.class-card p {
-  color: #68738a;
-  margin-top: 10px;
+.class-total {
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 800;
+  margin-top: 13px;
+}
+
+.class-caption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* QUICK ACTIONS */
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.quick-btn {
+  text-align: left;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+  box-shadow: var(--shadow);
+  transition: .2s;
+}
+
+.quick-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.quick-btn strong {
+  display: block;
+  color: var(--navy);
+  margin-top: 12px;
   font-size: 13px;
 }
 
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-}
-
-.menu-item {
-  text-align: left;
-  color: var(--navy);
-  font-weight: bold;
-  cursor: pointer;
-  border: 1px solid #e7e9ef;
-  background: white;
-}
-
-.menu-item span {
+.quick-btn span {
   display: block;
-  color: #68738a;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.quick-symbol {
+  font-size: 22px;
+  color: #B18D40;
+}
+
+/* FORM */
+
+.form-card {
+  max-width: 720px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
   font-size: 12px;
-  font-weight: normal;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.field select {
+  width: 100%;
+  padding: 13px;
+  background: #FAFBFC;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  color: var(--text);
+}
+
+.type-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.type-btn {
+  padding: 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: white;
+  font-weight: bold;
+  color: var(--muted);
+  transition: .2s;
+}
+
+.type-btn.add.selected {
+  background: #E8F5ED;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.type-btn.deduct.selected {
+  background: #FCEBE9;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.points-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.point-btn {
+  padding: 15px 5px;
+  border: 1px solid var(--border);
+  background: #FAFBFC;
+  color: var(--navy);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.point-btn:hover {
+  border-color: var(--gold);
+}
+
+.point-btn.selected {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
+}
+
+.save-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--gold);
+  border: 0;
+  border-radius: 10px;
+  color: var(--navy);
+  font-weight: 800;
   margin-top: 8px;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #7a8293;
-  font-size: 12px;
+.save-btn:hover {
+  background: #C5A04E;
 }
 
-@media (min-width: 700px) {
-  .stats {
-    grid-template-columns: repeat(4, 1fr);
+.save-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status {
+  margin-top: 13px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* TABLES */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+}
+
+th {
+  text-align: left;
+  padding: 15px;
+  background: #F8F9FB;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+td {
+  padding: 15px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text);
+}
+
+td strong {
+  color: var(--navy);
+}
+
+.points-add {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.points-deduct {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.pill-add {
+  background: #E8F5ED;
+  color: var(--green);
+}
+
+.pill-deduct {
+  background: #FCEBE9;
+  color: var(--red);
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 17px;
+  flex-wrap: wrap;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  min-width: 170px;
+  outline: none;
+}
+
+/* CHART */
+
+.chart-card {
+  margin-top: 22px;
+}
+
+.chart-row {
+  margin-top: 17px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.chart-label strong {
+  color: var(--navy);
+}
+
+.chart-track {
+  height: 10px;
+  background: #EDF0F4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transition: width .3s;
+}
+
+/* COMMITTEE */
+
+.committee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.committee-member {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.member-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--ivory);
+  color: #9B7D37;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.member-name {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.member-role {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 30px 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .classes-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .menu {
-    grid-template-columns: repeat(4, 1fr);
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 13px;
+  }
+
+  .brand {
+    padding: 5px 8px 13px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-top: 12px;
+  }
+
+  .nav-btn {
+    width: auto;
+    flex-shrink: 0;
+    padding: 10px;
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .nav-icon {
+    display: none;
+  }
+
+  .sidebar-bottom {
+    position: absolute;
+    right: 14px;
+    top: 17px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .logout-btn {
+    width: auto;
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .topbar {
+    height: 58px;
+    padding: 0 18px;
+  }
+
+  .content {
+    padding: 22px 15px;
+  }
+
+  .page-heading h2 {
+    font-size: 22px;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .stat-number {
+    font-size: 24px;
+  }
+
+  .classes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .committee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+}
+
+@media(max-width:380px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .classes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 </style>
@@ -174,570 +849,251 @@ footer {
 
 <body>
 
-<header>
-  <div>
-    <h1>BATCH 13</h1>
-    <p>MERIT MANAGEMENT SYSTEM · 2027</p>
-  </div>
-  <button class="logout-btn" onclick="handleLogout()">LOG OUT</button>
-</header>
-
-<main>
-
-  <section class="welcome">
-    <h2>Dashboard</h2>
-    <p>Welcome to Batch 13 Merit System.</p>
-  </section>
-
-  <h3 class="section-title">System Overview</h3>
-
-  <section class="stats">
-    <div class="card">
-      <p class="stat-label">Total Classes</p>
-      <p class="stat-number">05</p>
-    </div>
-
-    <div class="card">
-      <p class="stat-label">Total Records</p>
-      <p class="stat-number">00</p>
-    </div>
-
-    <div class="card">
-      <p class="stat-label">Merit Added</p>
-      <p class="stat-number gold">00</p>
-    </div>
-
-    <div class="card">
-      <p class="stat-label">Merit Deducted</p>
-      <p class="stat-number">00</p>
-    </div>
-  </section>
-
-  <h3 class="section-title">Class Management</h3>
-
-  <section class="classes">
-    <div class="card class-card">
-      <h3>2 IBNU AQIL</h3>
-      <p>Total Merit: <span id="merit-2-ibnu-aqil">0</span></p>
-    </div>
-
-    <div class="card class-card">
-      <h3>2 IBNU BATUTAH</h3>
-      <p>Total Merit: <span id="merit-2-ibnu-batutah">0</span></p>
-    </div>
-
-    <div class="card class-card">
-      <h3>2 IBNU KHALDUN</h3>
-      <p>Total Merit: <span id="merit-2-ibnu-khaldun">0</span></p>
-    </div>
-
-    <div class="card class-card">
-      <h3>2 IBNU RUSYD</h3>
-      <p>Total Merit: <span id="merit-2-ibnu-rusyd">0</span></p>
-    </div>
-
-    <div class="card class-card">
-      <h3>2 IBNU SINA</h3>
-      <p>Total Merit: <span id="merit-2-ibnu-sina">0</span></p>
-    </div>
-  </section>
-
-  <h3 class="section-title">System Navigation</h3>
-
-  <section class="menu">
-    <div class="card menu-item" onclick="openMeritEntry()">
-      Merit Entry
-      <span>Record merit additions and deductions</span>
-    </div>
-
-    <div class="card menu-item" onclick="openHistory()">
-      History
-      <span>View previous records</span>
-    </div>
-
-    <div class="card menu-item" onclick="openReports()">
-      Reports
-      <span>View class merit reports</span>
-    </div>
-
-    <div class="card menu-item" onclick="openCommittee()">
-      Committee
-      <span>Committee management</span>
-    </div>
-  </section>
-
-  <!-- Merit Entry Page -->
-  <section id="meritEntryPage" style="display:none; padding:20px; background:white; border-radius:13px; border:1px solid #e7e9ef; margin-top:20px;">
-    <h2>MERIT ENTRY</h2>
-    <p style="color:#68738a; font-size:13px; margin-bottom:15px;">Record merit additions and deductions</p>
-
-    <label>Observer</label>
-    <select id="observer" style="width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ddd;">
-      <option value="">Select observer</option>
-      <option>Amzar Asqalani bin Izwan</option>
-      <option>Muhammad Zul Akhyar bin Harun</option>
-      <option>Muhammad Ihsan Najmi bin Muhammad Saiful</option>
-      <option>Muhammad Faheem Asfa bin Mohd Syukri</option>
-      <option>Muhammad Ariff bin Hairul Anwar</option>
-      <option>Surfina Damia binti Md Saiful Nizam</option>
-      <option>Nur Irdina Aisya binti Mohd Azlee</option>
-      <option>Nur Falisha binti Mohd Zulhelmi</option>
-      <option>Nur Zalikha Samhana binti Mohammad Zubir</option>
-      <option>Adawiyah Alisha binti Abdul Azim</option>
-    </select>
-
-    <br><br>
-
-    <label>Class</label>
-    <select id="meritClass" style="width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ddd;">
-      <option value="">Select class</option>
-      <option>2 IBNU AQIL</option>
-      <option>2 IBNU BATUTAH</option>
-      <option>2 IBNU KHALDUN</option>
-      <option>2 IBNU RUSYD</option>
-      <option>2 IBNU SINA</option>
-    </select>
-
-    <br><br>
-
-    <label>Reason</label>
-    <select id="meritReason" style="width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ddd;">
-      <option value="">Select reason</option>
-      <option>Cooperation</option>
-      <option>Cleanliness</option>
-      <option>Respect</option>
-      <option>Helping others</option>
-      <option>Following rules</option>
-      <option>Disrupting others</option>
-      <option>Impolite language</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <br><br>
-
-    <label>Merit Type</label>
-    <select id="meritType" style="width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ddd;">
-      <option value="add">Add (+)</option>
-      <option value="deduct">Deduct (-)</option>
-    </select>
-
-    <br><br>
-
-    <label>Points</label>
-    <input id="meritPoints" type="number" min="1" max="5" value="1" style="width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ddd;">
-
-    <br><br>
-
-    <button type="button" onclick="saveMeritRecord()" style="width:100%; padding:12px; background:#D5AE59; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">
-      SAVE RECORD
-    </button>
-    <p id="meritStatus" style="margin-top: 10px; font-weight: bold;"></p>
-  </section>
-
-  <!-- History Page -->
-  <section id="historyPage" style="display:none; padding:20px; background:white; border-radius:13px; border:1px solid #e7e9ef; margin-top:20px;">
-    <h2>HISTORY</h2>
-    <p style="color:#68738a; font-size:13px; margin-bottom:20px;">Previous merit & demerit records</p>
-    <div id="historyList" style="display:flex; flex-direction:column; gap:10px;">
-      <p style="color:#68738a; font-size:13px;">Loading records...</p>
-    </div>
-  </section>
-
-  <!-- Reports Page -->
-  <section id="reportsPage" style="display:none; padding:20px; background:white; border-radius:13px; border:1px solid #e7e9ef; margin-top:20px;">
-    <h2>REPORTS</h2>
-    <p style="color:#68738a; font-size:13px; margin-bottom:20px;">Class merit summary reports</p>
-    <div id="reportsList" style="display:flex; flex-direction:column; gap:12px;">
-      <p style="color:#68738a; font-size:13px;">Loading reports...</p>
-    </div>
-  </section>
-
-  <!-- Committee Page -->
-  <section id="committeePage" style="display:none; padding:20px; background:white; border-radius:13px; border:1px solid #e7e9ef; margin-top:20px;">
-    <h2>COMMITTEE</h2>
-    <p style="color:#68738a; font-size:13px; margin-bottom:20px;">List of Batch 13 Committee Members</p>
-    <div style="display:flex; flex-direction:column; gap:8px; font-size:14px; color:#374151;">
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Amzar Asqalani bin Izwan</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Muhammad Zul Akhyar bin Harun</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Muhammad Ihsan Najmi bin Muhammad Saiful</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Muhammad Faheem Asfa bin Mohd Syukri</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Muhammad Ariff bin Hairul Anwar</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Surfina Damia binti Md Saiful Nizam</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Nur Irdina Aisya binti Mohd Azlee</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Nur Falisha binti Mohd Zulhelmi</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Nur Zhalika Samhana binti Mohammad Zubir</div>
-      <div style="padding:10px; background:#f9fafb; border-radius:8px; border:1px solid #e7e9ef;">Adawiyah Alisha binti Abdul Azim</div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  BATCH 13 MERIT SYSTEM · 2027
-  <br><br>
-  Prototype Version 1.0
-</footer>
-
-<style>
-  #loginScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #101D38;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-  }
-
-  .login-card {
-    background: white;
-    width: 100%;
-    max-width: 380px;
-    padding: 30px;
-    border-radius: 18px;
-    text-align: center;
-  }
-
-  .login-card h2 {
-    color: #101D38;
-  }
-
-  .login-card input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-  }
-
-  .login-card button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 12px;
-    background: #D5AE59;
-    border: 0;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-</style>
+<!-- LOGIN SCREEN -->
 
 <div id="loginScreen">
   <div class="login-card">
+    <div class="login-logo">B13</div>
     <h2>BATCH 13</h2>
-    <p>MERIT MANAGEMENT SYSTEM 2027</p>
+    <p class="login-subtitle">MERIT MANAGEMENT SYSTEM · 2027</p>
+
     <h3>Committee Login</h3>
 
-    <input id="loginEmail" type="email" placeholder="Email address">
-    <input id="loginPassword" type="password" placeholder="Password">
-    <button id="loginButton">LOGIN</button>
-    <p id="loginError" style="margin-top: 10px; font-size: 13px;"></p>
+    <input id="loginEmail" type="email" placeholder="Email address" autocomplete="username">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+
+    <button id="loginButton">LOGIN TO SYSTEM</button>
+    <p id="loginError"></p>
   </div>
 </div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    collection,
-    addDoc,
-    serverTimestamp,
-    getDocs,
-    query,
-    orderBy
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+<!-- MAIN APPLICATION -->
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAuF7tEf10QrGww7UOmcshoy0dJkVy_D4Y",
-    authDomain: "batch13-merit-system.firebaseapp.com",
-    projectId: "batch13-merit-system",
-    storageBucket: "batch13-merit-system.firebasestorage.app",
-    messagingSenderId: "1050033518876",
-    appId: "1:1050033518876:web:f781042d9747219453e2d9",
-    measurementId: "G-E6D68YT4M6"
-  };
+<div class="app hidden" id="application">
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+  <aside class="sidebar">
 
-  const loginScreen = document.getElementById("loginScreen");
-  const errorText = document.getElementById("loginError");
+    <div class="brand">
+      <h1>BATCH 13</h1>
+      <p>MERIT MANAGEMENT SYSTEM</p>
+    </div>
 
-  document.getElementById("loginButton").addEventListener("click", async () => {
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-    errorText.style.color = "#d9534f";
-    errorText.textContent = "";
+    <div class="nav-label">MAIN MENU</div>
 
-    if (!email || !password) {
-      errorText.textContent = "Sila masukkan email dan password!";
-      return;
-    }
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">
+        <span class="nav-icon">▦</span> Dashboard
+      </button>
 
-    try {
-      errorText.style.color = "#0275d8";
-      errorText.textContent = "Sedang log masuk...";
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (error) {
-      errorText.style.color = "#d9534f";
-      errorText.textContent = "Login gagal: " + error.message;
-    }
-  });
+      <button class="nav-btn" data-page="entry">
+        <span class="nav-icon">＋</span> Merit Entry
+      </button>
 
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-      loginScreen.style.display = "flex";
-      return;
-    }
+      <button class="nav-btn" data-page="history">
+        <span class="nav-icon">◷</span> History
+      </button>
 
-    try {
-      const userDoc = await getDoc(doc(db, "authorizedUsers", user.uid));
-      if (userDoc.exists() && userDoc.data().role === "committee") {
-        loginScreen.style.display = "none";
-        updateDashboardStats();
-      } else {
-        await signOut(auth);
-        loginScreen.style.display = "flex";
-        errorText.style.color = "#d9534f";
-        errorText.textContent = "Akaun ini belum diberi kebenaran.";
-      }
-    } catch (error) {
-      await signOut(auth);
-      loginScreen.style.display = "flex";
-      errorText.style.color = "#d9534f";
-      errorText.textContent = "Tidak dapat mengesahkan akses.";
-    }
-  });
+      <button class="nav-btn" data-page="reports">
+        <span class="nav-icon">▤</span> Reports
+      </button>
 
-  window.handleLogout = async function() {
-    try {
-      await signOut(auth);
-      document.getElementById("loginEmail").value = "";
-      document.getElementById("loginPassword").value = "";
-      errorText.textContent = "";
-      loginScreen.style.display = "flex";
-    } catch (error) {
-      alert("Gagal log keluar: " + error.message);
-    }
-  };
+      <button class="nav-btn" data-page="committee">
+        <span class="nav-icon">♙</span> Committee
+      </button>
+    </nav>
 
-  function hideAllPages() {
-    document.getElementById("meritEntryPage").style.display = "none";
-    document.getElementById("historyPage").style.display = "none";
-    document.getElementById("reportsPage").style.display = "none";
-    document.getElementById("committeePage").style.display = "none";
-  }
+    <div class="sidebar-bottom">
+      <button class="logout-btn" id="logoutButton">↪ LOG OUT</button>
+    </div>
 
-  window.openMeritEntry = function() {
-    hideAllPages();
-    const page = document.getElementById("meritEntryPage");
-    page.style.display = "block";
-    page.scrollIntoView({ behavior: "smooth" });
-  };
+  </aside>
 
-  window.openHistory = async function() {
-    hideAllPages();
-    const page = document.getElementById("historyPage");
-    page.style.display = "block";
-    page.scrollIntoView({ behavior: "smooth" });
+  <div class="main-area">
 
-    const historyList = document.getElementById("historyList");
-    historyList.innerHTML = "<p style='color:#68738a; font-size:13px;'>Memuatkan sejarah rekod...</p>";
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-subtitle">Batch 13 Merit Management System</div>
+      </div>
+      <div class="topbar-tag">2027 SESSION</div>
+    </header>
 
-    try {
-      const q = query(collection(db, "meritRecords"), orderBy("timestamp", "desc"));
-      const querySnapshot = await getDocs(q);
+    <main class="content">
 
-      if (querySnapshot.empty) {
-        historyList.innerHTML = "<p style='color:#68738a; font-size:13px;'>Tiada rekod ditemui.</p>";
-        return;
-      }
+      <!-- DASHBOARD -->
 
-      let html = "";
-      querySnapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        const isAdd = data.type === "add";
-        const badgeColor = isAdd ? "#16a34a" : "#dc2626";
-        const sign = isAdd ? "+" : "-";
-        
-        let dateStr = "Baru sahaja";
-        if (data.timestamp && data.timestamp.toDate) {
-          dateStr = data.timestamp.toDate().toLocaleString('ms-MY', {
-            day: '2-digit', month: 'short', year: 'numeric',
-            hour: '2-digit', minute: '2-digit'
-          });
-        }
+      <section class="page active" id="dashboard">
 
-        html += `
-          <div style="padding:14px; border:1px solid #e7e9ef; border-left:4px solid ${badgeColor}; border-radius:10px; background:#f9fafb;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:14px; color:#101D38;">${data.class}</strong>
-              <span style="font-weight:bold; font-size:15px; color:${badgeColor};">${sign}${data.points} pts</span>
+        <div class="page-heading">
+          <h2>Dashboard Overview</h2>
+          <p>Welcome to Batch 13 Merit Management System.</p>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Classes</span>
+              <span class="stat-icon icon-gold">▦</span>
             </div>
-            <p style="font-size:13px; color:#374151; margin-top:5px;"><strong>Sebab:</strong> ${data.reason}</p>
-            <p style="font-size:12px; color:#68738a; margin-top:4px;">Oleh: ${data.observer} · ${dateStr}</p>
+            <div class="stat-number">05</div>
+            <div class="stat-label">Registered classes</div>
           </div>
-        `;
-      });
-      historyList.innerHTML = html;
-    } catch (error) {
-      historyList.innerHTML = "<p style='color:red; font-size:13px;'>Gagal memuatkan rekod.</p>";
-    }
-  };
 
-  window.openReports = async function() {
-    hideAllPages();
-    const page = document.getElementById("reportsPage");
-    page.style.display = "block";
-    page.scrollIntoView({ behavior: "smooth" });
-
-    const reportsList = document.getElementById("reportsList");
-    reportsList.innerHTML = "<p style='color:#68738a; font-size:13px;'>Menjana laporan...</p>";
-
-    try {
-      const q = query(collection(db, "meritRecords"));
-      const querySnapshot = await getDocs(q);
-
-      const classTotals = {
-        "2 IBNU AQIL": 0,
-        "2 IBNU BATUTAH": 0,
-        "2 IBNU KHALDUN": 0,
-        "2 IBNU RUSYD": 0,
-        "2 IBNU SINA": 0
-      };
-
-      querySnapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        const pts = Number(data.points) || 0;
-        if (classTotals[data.class] !== undefined) {
-          if (data.type === "add") {
-            classTotals[data.class] += pts;
-          } else {
-            classTotals[data.class] -= pts;
-          }
-        }
-      });
-
-      let html = "";
-      for (const [className, total] of Object.entries(classTotals)) {
-        html += `
-          <div style="padding:15px; border:1px solid #e7e9ef; border-left:4px solid #D5AE59; border-radius:10px; background:#f9fafb; display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:15px; color:#101D38;">${className}</strong>
-            <span style="font-weight:bold; font-size:16px; color:#101D38;">Total Merit: ${total}</span>
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Records</span>
+              <span class="stat-icon icon-teal">▤</span>
+            </div>
+            <div class="stat-number" id="totalRecords">00</div>
+            <div class="stat-label">Merit transactions</div>
           </div>
-        `;
-      }
-      reportsList.innerHTML = html;
-    } catch (error) {
-      reportsList.innerHTML = "<p style='color:red; font-size:13px;'>Gagal menjana laporan.</p>";
-    }
-  };
 
-  window.openCommittee = function() {
-    hideAllPages();
-    const page = document.getElementById("committeePage");
-    page.style.display = "block";
-    page.scrollIntoView({ behavior: "smooth" });
-  };
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Merit Added</span>
+              <span class="stat-icon icon-coral">↗</span>
+            </div>
+            <div class="stat-number" id="totalAdded">00</div>
+            <div class="stat-label">Total points added</div>
+          </div>
 
-  async function updateDashboardStats() {
-    try {
-      const q = query(collection(db, "meritRecords"));
-      const querySnapshot = await getDocs(q);
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Merit Deducted</span>
+              <span class="stat-icon icon-navy">↘</span>
+            </div>
+            <div class="stat-number" id="totalDeducted">00</div>
+            <div class="stat-label">Total points deducted</div>
+          </div>
 
-      let totalRecords = 0;
-      let totalAdded = 0;
-      let totalDeducted = 0;
+        </div>
 
-      const classTotals = {
-        "2 IBNU AQIL": 0,
-        "2 IBNU BATUTAH": 0,
-        "2 IBNU KHALDUN": 0,
-        "2 IBNU RUSYD": 0,
-        "2 IBNU SINA": 0
-      };
+        <h3 class="section-heading">Class Management</h3>
 
-      querySnapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        totalRecords++;
-        const pts = Number(data.points) || 0;
-        if (data.type === "add") {
-          totalAdded += pts;
-          if (classTotals[data.class] !== undefined) classTotals[data.class] += pts;
-        } else {
-          totalDeducted += pts;
-          if (classTotals[data.class] !== undefined) classTotals[data.class] -= pts;
-        }
-      });
+        <div class="classes-grid" id="classCards"></div>
 
-      document.querySelectorAll(".stat-number")[1].innerText = String(totalRecords).padStart(2, '0');
-      document.querySelectorAll(".stat-number")[2].innerText = String(totalAdded).padStart(2, '0');
-      document.querySelectorAll(".stat-number")[3].innerText = String(totalDeducted).padStart(2, '0');
+        <h3 class="section-heading">Quick Actions</h3>
 
-      document.getElementById("merit-2-ibnu-aqil").innerText = classTotals["2 IBNU AQIL"];
-      document.getElementById("merit-2-ibnu-batutah").innerText = classTotals["2 IBNU BATUTAH"];
-      document.getElementById("merit-2-ibnu-khaldun").innerText = classTotals["2 IBNU KHALDUN"];
-      document.getElementById("merit-2-ibnu-rusyd").innerText = classTotals["2 IBNU RUSYD"];
-      document.getElementById("merit-2-ibnu-sina").innerText = classTotals["2 IBNU SINA"];
-    } catch (error) {
-      console.error("Ralat mengemas kini dashboard:", error);
-    }
-  }
+        <div class="quick-grid">
 
-  window.saveMeritRecord = async function() {
-    const observer = document.getElementById("observer").value;
-    const meritClass = document.getElementById("meritClass").value;
-    const reason = document.getElementById("meritReason").value;
-    const type = document.getElementById("meritType").value;
-    const points = Number(document.getElementById("meritPoints").value);
-    const statusText = document.getElementById("meritStatus");
+          <button class="quick-btn" data-goto="entry">
+            <div class="quick-symbol">＋</div>
+            <strong>Merit Entry</strong>
+            <span>Add or deduct merit points</span>
+          </button>
 
-    if (!observer || !meritClass || !reason || !points) {
-      statusText.style.color = "red";
-      statusText.innerText = "Sila lengkapkan semua maklumat terlebih dahulu!";
-      return;
-    }
+          <button class="quick-btn" data-goto="history">
+            <div class="quick-symbol">◷</div>
+            <strong>History</strong>
+            <span>View previous records</span>
+          </button>
 
-    statusText.style.color = "blue";
-    statusText.innerText = "Menyimpan rekod...";
+          <button class="quick-btn" data-goto="reports">
+            <div class="quick-symbol">▤</div>
+            <strong>Reports</strong>
+            <span>Class performance</span>
+          </button>
 
-    try {
-      await addDoc(collection(db, "meritRecords"), {
-        observer: observer,
-        class: meritClass,
-        reason: reason,
-        type: type,
-        points: points,
-        timestamp: serverTimestamp()
-      });
+          <button class="quick-btn" data-goto="committee">
+            <div class="quick-symbol">♙</div>
+            <strong>Committee</strong>
+            <span>Committee directory</span>
+          </button>
 
-      statusText.style.color = "green";
-      statusText.innerText = "Rekod merit berjaya disimpan!";
-      await updateDashboardStats();
-      
-      document.getElementById("observer").value = "";
-      document.getElementById("meritClass").value = "";
-      document.getElementById("meritReason").value = "";
-      document.getElementById("meritType").value = "add";
-      document.getElementById("meritPoints").value = "1";
-    } catch (error) {
-      statusText.style.color = "red";
-      statusText.innerText = "Gagal menyimpan: " + error.message;
-    }
-  };
-</script>
+        </div>
 
-</body>
-</html>
+      </section>
+
+      <!-- MERIT ENTRY -->
+
+      <section class="page" id="entry">
+
+        <div class="page-heading">
+          <h2>Merit Entry</h2>
+          <p>Record merit additions and deductions.</p>
+        </div>
+
+        <div class="card form-card">
+
+          <div class="form-grid">
+
+            <div class="field full">
+              <label for="observer">Observer</label>
+              <select id="observer">
+                <option value="">Select observer</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="meritClass">Class</label>
+              <select id="meritClass">
+                <option value="">Select class</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="meritReason">Reason</label>
+              <select id="meritReason">
+                <option value="">Select reason</option>
+                <option>Cooperation</option>
+                <option>Cleanliness</option>
+                <option>Respect</option>
+                <option>Helping others</option>
+                <option>Following rules</option>
+                <option>Disrupting others</option>
+                <option>Impolite language</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label>Merit Type</label>
+
+              <div class="type-options">
+                <button type="button" class="type-btn add selected" id="addType">
+                  ＋ ADD
+                </button>
+
+                <button type="button" class="type-btn deduct" id="deductType">
+                  − DEDUCT
+                </button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label>Select Points</label>
+
+              <div class="points-grid">
+                <button type="button" class="point-btn selected" data-points="1">1</button>
+                <button type="button" class="point-btn" data-points="2">2</button>
+                <button type="button" class="point-btn" data-points="3">3</button>
+                <button type="button" class="point-btn" data-points="4">4</button>
+                <button type="button" class="point-btn" data-points="5">5</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <button type="button" class="save-btn" id="saveRecord">
+                SAVE RECORD
+              </button>
+
+              <p class="status" id="meritStatus"></p>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- HISTORY -->
+
+      <section class="page" id="history">
+
+        <div class="page-heading">
+          <h2>Merit History</h2>
+          <p>View previous merit and demerit records.</p>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="historySe
